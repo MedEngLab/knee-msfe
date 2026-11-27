@@ -1,0 +1,23 @@
+# Finite element environment: DOLFINx 0.10 (FEniCSx) without dolfinx-contact.
+# Sufficient for the rigid-obstacle Hertz verification (scripts/10_fe_hertz_verification.py)
+# and the Open Knee(s) mesh import. Two-body contact (dolfinx-contact) needs the
+# container in Dockerfile.fe, because dolfinx-contact is built from source.
+#   conda env create -f environments/env-fe.yml
+#   conda activate knee-fe
+#   pip install -e .
+#   python -c "import dolfinx; print(dolfinx.__version__)"
+name: knee-fe
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - fenics-dolfinx=0.10
+  - mpich
+  - python-gmsh
+  - meshio
+  - pyvista
+  - numpy
+  - scipy
+  - pandas
+  - pytest
+  - pip

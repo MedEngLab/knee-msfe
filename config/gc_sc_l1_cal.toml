@@ -1,0 +1,15 @@
+# Pre-specified calibration sensitivity for subject SC, Level 1 (scripts/15_calibration_sensitivity.py).
+# Extends gc_sc_l1.toml and changes only the static fit: heel and toe marker weights 1 instead of 10
+# (same change as gc_sc_cal.toml for Level 0; see that file and the README for the rationale).
+# Run: bash scripts/run_gc_subject.sh config/gc_sc_l1_cal.toml
+base_config_file = "gc_sc_l1.toml"
+variant = "heel and toe marker weights 1 instead of 10 in the static fit"
+
+[project]
+work_dir = "../../../work/gc_SC_L1_cal"
+
+[model.static_marker_weights]
+"R.Heel" = 1.0
+"R.Toe" = 1.0
+"L.Heel" = 1.0
+"L.Toe" = 1.0

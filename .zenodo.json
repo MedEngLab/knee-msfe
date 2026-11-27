@@ -1,0 +1,12 @@
+{
+  "title": "knee-msfe: open OpenSim pipeline for knee contact force with data checks and implant-blind EMG bounds (Grand Challenge analysis)",
+  "upload_type": "software",
+  "description": "Code, configurations and derived results for the study 'Sources of error in OpenSim predictions of knee contact force: data checks, muscle redundancy and the knee-extensor lever arm in four instrumented knees'. The pipeline converts the Grand Challenge Competition to Predict In Vivo Knee Loads data to OpenSim, checks the data (body mass from force plates, mediolateral ground reaction force direction, marker consistency), runs scaling, inverse kinematics, inverse dynamics, static optimization (OpenSim or Python, with an implant-blind rule for EMG-bounded activations) and joint reaction analysis, and compares predictions with the implant forces. Every result file records hashes of its inputs and code. The Grand Challenge data and the Lerner et al. (2015) model are not redistributed; see PAPER.md.",
+  "creators": [
+    {"name": "Subburaj, Karupppasamy", "affiliation": "Aarhus University"}
+  ],
+  "license": "MIT",
+  "keywords": ["knee contact force", "OpenSim", "static optimization", "EMG", "instrumented knee replacement", "Grand Challenge", "musculoskeletal modeling"],
+  "notes": "Funded by the Aarhus University Research Foundation (AUFF), grant AUFF-E-2022-7-12.",
+  "access_right": "open"
+}

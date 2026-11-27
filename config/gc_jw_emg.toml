@@ -1,0 +1,23 @@
+# EMG-bounded static optimization (rectus femoris, gastrocnemii, hamstrings) for subject JW, Level 0 (scripts/02_run_opensim.py, [opensim] so_method).
+# Extends gc_jw.toml. Static optimization in Python with the formulation of OpenSim's StaticOptimization
+# (kneemsfe.msk.emg_so; reproduces OpenSim SO for PS gait within 0.024 BW knee force, 0.007 BW in every
+# agreement metric), with the activation of rectus femoris, the gastrocnemii and the hamstrings bounded above by their
+# normalized EMG envelopes (largest envelope over all of the subject's trials; floor 0.02). Chosen from the
+# 2026-11-15 diagnostics: late-stance co-contraction of rectus femoris and gastrocnemius drove the
+# second-peak overprediction while the measured EMG of these muscles was low. Hamstrings (semimembranosus,
+# biceps femoris long head) added 2026-11-16: in the chair rise SO activated biceps femoris at 0.44-0.46 (rise)
+# and 0.30-0.57 (sit-down) in PS and DM against EMG 0.17-0.21 and 0.10-0.11; with the bound, DM chair-rise RMSE
+# 1.75 -> 1.17 BW, PS 1.00 -> 0.91, gait RMSE changes <= 0.03 BW. Both selections were made after the
+# diagnostics (post hoc), not pre-specified. Bounding all 15 channels
+# (gc_jw_emgall.toml) was infeasible with the generic muscle strengths (ankle reserves 39-93 N m).
+# Run: bash scripts/run_gc_subject.sh config/gc_jw_emg.toml
+base_config_file = "gc_jw.toml"
+variant = "EMG-bounded static optimization: rectus femoris, gastrocnemii and hamstrings activation <= normalized EMG envelope"
+
+[project]
+work_dir = "../../../work/gc_JW_emg"
+
+[opensim]
+so_method = "python"
+emg_upper_bound = ["rf", "medgas", "latgas", "semimem", "bifem"]
+emg_bound_floor = 0.02

@@ -1,0 +1,21 @@
+# Muscle strength sensitivity for subject SC, Level 0 (scripts/02_run_opensim.py, [model] max_isometric_force_scale).
+# Extends gc_sc.toml. ScaleTool does not change max_isometric_force, so the scaled model keeps the generic
+# strengths. Here every muscle's max_isometric_force is multiplied by 1.5 in a copy of the scaled model used
+# for static optimization and joint reaction analysis only (active and passive fiber force both scale).
+# Reason (2026-11-16): with the generic strengths the EMG-bounded variants failed the reserve criterion
+# (reserve >= 5 % of net joint moment) in 8 of 25 gait trials (JW, SC, PS), with muscles saturated in late stance.
+# 1.5 is a sensitivity value, not a calibrated subject strength; it is the smallest of the factors tested
+# (1.5, 2.0) at which every gait trial of the EMG variant met the reserve criterion (container check).
+# 2026-11-20: the same holds for the implant-blind rule (gc_<id>_emgknee_f15.toml): at generic strength it failed
+# the reserve criterion in 8 of 25 gait trials and all chair rises; at x1.5 in none (container check).
+# Reference for gc_sc_emg_f15.toml (EMG effect at equal strength).
+# Run: bash scripts/run_gc_subject.sh config/gc_sc_f15.toml
+base_config_file = "gc_sc.toml"
+variant = "maximum isometric force of every muscle x1.5"
+
+[project]
+work_dir = "../../../work/gc_SC_f15"
+
+[model]
+max_isometric_force_scale = 1.5
+max_isometric_force_source = "sensitivity value; smallest tested factor (1.5, 2.0) at which the EMG variant met the reserve criterion in every gait trial (container check 2026-11-16)"

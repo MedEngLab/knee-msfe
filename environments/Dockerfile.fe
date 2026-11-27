@@ -1,0 +1,24 @@
+# FE container: DOLFINx v0.10.0 + dolfinx-contact (Wells-Group/asimov-contact).
+# dolfinx-contact states it requires DOLFINx v0.10.0 and is "highly experimental";
+# pin CONTACT_REF to a commit hash once a working build is confirmed, and record it.
+#
+#   docker build -f environments/Dockerfile.fe -t knee-fe:0.10 .
+#   docker run --rm -it -v "$PWD":/work -w /work knee-fe:0.10
+#   # HPC (Apptainer): apptainer build knee-fe.sif docker-daemon://knee-fe:0.10
+FROM dolfinx/dolfinx:v0.10.0
+
+ARG CONTACT_REF=main
+
+RUN python3 -m pip install --no-cache-dir meshio pandas scipy pytest
+
+# Build steps as given in the dolfinx-contact README.
+RUN git clone https://github.com/Wells-Group/asimov-contact.git /src/asimov-contact \
+ && cd /src/asimov-contact \
+ && git checkout ${CONTACT_REF} \
+ && git rev-parse HEAD > /src/asimov-contact.COMMIT \
+ && cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -B build-contact -S cpp/ \
+ && ninja -C build-contact install \
+ && python3 -m pip -v install -r ./python/build-requirements.txt \
+ && python3 -m pip -v install --no-build-isolation python/
+
+WORKDIR /work

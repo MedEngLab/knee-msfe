@@ -1,0 +1,2 @@
+subject,trial,accepted,Index,knee_bin_deg,knee_flexion_deg,samples,extension_torque_Nm,axial_force_N,implied_lever_arm_mm,implied_lever_arm_offset_corrected_mm,model_effective_lever_arm_mm
+SC,SC_isokin60,True,0,10-20,17.9863635,24,32.848355,1187.328315898602,25.72617232567036,34.50462629548888,52.729527000921166

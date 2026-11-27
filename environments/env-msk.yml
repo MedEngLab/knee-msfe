@@ -1,0 +1,22 @@
+# Musculoskeletal environment: OpenSim Python API + data handling.
+#   conda env create -f environments/env-msk.yml
+#   conda activate knee-msk
+#   pip install -e .          (run from the repository root)
+#   python -c "import opensim as osim; print(osim.GetVersion())"
+#
+# If conda reports no opensim build for this Python version, change python=
+# to the newest version listed by:  conda search -c opensim-org opensim
+name: knee-msk
+channels:
+  - opensim-org
+  - conda-forge
+dependencies:
+  - python=3.11
+  - opensim=4.5
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - ezc3d          # optional: read the CAMS-Knee .c3d files directly
+  - pytest
+  - pip

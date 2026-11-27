@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+work/
+data/*
+!data/README.txt
+models/*
+!models/README.txt
+.pytest_cache/
+.DS_Store
+*.log

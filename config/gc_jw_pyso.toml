@@ -1,0 +1,12 @@
+# Check of the Python static optimization against OpenSim's on the Mac (OpenSim 4.5): same as gc_jw.toml with
+# so_method = "python" and no EMG bounds. Compare with
+#   python scripts/15_calibration_sensitivity.py --configs config/gc_jw_pyso.toml --title "the static optimization implementation" --out ../../work/GC_PYSO_CHECK.md
+# Expected (OpenSim 4.6, PS gait): knee force within about 0.02 BW, agreement metrics within 0.01 BW.
+base_config_file = "gc_jw.toml"
+variant = "static optimization in Python (kneemsfe.msk.emg_so), no EMG bounds"
+
+[project]
+work_dir = "../../../work/gc_JW_pyso"
+
+[opensim]
+so_method = "python"

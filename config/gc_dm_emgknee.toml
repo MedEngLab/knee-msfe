@@ -1,0 +1,20 @@
+# Implant-blind EMG-bound selection among knee-crossing muscles (rule of gc_dm_emgknee_f15.toml) at the generic
+# muscle strengths, subject DM, Level 0. Extends gc_dm.toml (reference for scripts/15 and for the rule).
+# Purpose: test whether the strength factor x1.5 is needed for the rule-selected bounds to meet the reserve
+# criterion (< 5 % of the net joint moment in every trial).
+# Run gc_dm.toml first. Run: bash scripts/run_gc_subject.sh config/gc_dm_emgknee.toml
+base_config_file = "gc_dm.toml"
+variant = "EMG-bounded static optimization, implant-blind selection among knee-crossing muscles (rule), generic strength"
+
+[project]
+work_dir = "../../../work/gc_DM_emgknee"
+
+[opensim]
+so_method = "python"
+emg_upper_bound = "rule"
+emg_rule_reference_dir = "../../../work/gc_DM"
+emg_rule_candidates = "knee"
+emg_rule_delta = 0.10
+emg_rule_fraction = 0.10
+emg_rule_trial_share = 0.5
+emg_bound_floor = 0.02

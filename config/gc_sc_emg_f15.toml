@@ -1,0 +1,15 @@
+# EMG-bounded static optimization at muscle strength x1.5 for subject SC, Level 0.
+# Extends gc_sc_f15.toml (strength x1.5) with the EMG bounds of gc_sc_emg.toml (rectus femoris, gastrocnemii,
+# hamstrings; see that file). Compared with gc_sc_f15.toml by scripts/15_calibration_sensitivity.py, this gives
+# the effect of the EMG bounds at equal strength.
+# Run: bash scripts/run_gc_subject.sh config/gc_sc_emg_f15.toml
+base_config_file = "gc_sc_f15.toml"
+variant = "EMG-bounded static optimization (rectus femoris, gastrocnemii and hamstrings activation <= normalized EMG envelope) at maximum isometric force x1.5"
+
+[project]
+work_dir = "../../../work/gc_SC_emg_f15"
+
+[opensim]
+so_method = "python"
+emg_upper_bound = ["rf", "medgas", "latgas", "semimem", "bifem"]
+emg_bound_floor = 0.02

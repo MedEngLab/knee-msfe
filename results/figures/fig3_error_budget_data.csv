@@ -1,0 +1,35 @@
+choice,side,task,subject,d_peak2_err_BW
+Static fit,input,gait,DM,-0.18812437677377256
+Static fit,input,gait,JW,-0.06396151384413402
+Static fit,input,gait,PS,-0.5168646102979774
+Static fit,input,gait,SC,-0.32391902555796154
+Force filtering (15 Hz),input,gait,DM,0.026905886813637887
+Force filtering (15 Hz),input,gait,JW,0.12270645363646447
+Force filtering (15 Hz),input,gait,PS,0.008673851022394834
+Force filtering (15 Hz),input,gait,SC,0.43822325726543704
+"Body mass (PS, 75.0 kg)",input,gait,PS,0.192888361315643
+Knee geometry (Level 1),model,gait,JW,-0.01618323138026906
+Knee geometry (Level 1),model,gait,SC,0.007184557156359195
+Knee geometry (Level 1),model,gait,DM,-0.18475084702264058
+Muscle strength ×1.5,model,gait,DM,0.0755257854136399
+Muscle strength ×1.5,model,gait,JW,-0.012183211204556232
+Muscle strength ×1.5,model,gait,PS,0.06632906384469216
+Muscle strength ×1.5,model,gait,SC,-0.39918861724321497
+EMG bounds (rule) at ×1.5,model,gait,DM,-0.09876055053017742
+EMG bounds (rule) at ×1.5,model,gait,JW,0.0024663851490277834
+EMG bounds (rule) at ×1.5,model,gait,PS,-1.7410456733787132
+EMG bounds (rule) at ×1.5,model,gait,SC,-0.9739209508934177
+Static fit,input,chairrise,DM,0.0358277443968817
+Static fit,input,chairrise,JW,-0.0150245978536154
+Static fit,input,chairrise,PS,0.030216142647423
+Force filtering (15 Hz),input,chairrise,DM,0.0437023326169843
+Force filtering (15 Hz),input,chairrise,JW,0.00710595309847
+Force filtering (15 Hz),input,chairrise,PS,-0.0656958789552901
+Knee geometry (Level 1),model,chairrise,JW,-0.02444335242277429
+Knee geometry (Level 1),model,chairrise,DM,0.6816203957126943
+Muscle strength ×1.5,model,chairrise,DM,-0.1609357972723368
+Muscle strength ×1.5,model,chairrise,JW,0.0438731874341091
+Muscle strength ×1.5,model,chairrise,PS,-0.0121474076991252
+EMG bounds (rule) at ×1.5,model,chairrise,DM,-1.5003491550125627
+EMG bounds (rule) at ×1.5,model,chairrise,JW,0.0253164915159902
+EMG bounds (rule) at ×1.5,model,chairrise,PS,-0.4341991168723276

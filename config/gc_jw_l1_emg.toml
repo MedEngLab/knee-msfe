@@ -1,0 +1,12 @@
+# EMG-bounded static optimization (rectus femoris, gastrocnemii, hamstrings) for subject JW, Level 1 (personalized knee); same settings as gc_jw_emg.toml.
+# Run: bash scripts/run_gc_subject.sh config/gc_jw_l1_emg.toml
+base_config_file = "gc_jw_l1.toml"
+variant = "EMG-bounded static optimization: rectus femoris, gastrocnemii and hamstrings activation <= normalized EMG envelope"
+
+[project]
+work_dir = "../../../work/gc_JW_L1_emg"
+
+[opensim]
+so_method = "python"
+emg_upper_bound = ["rf", "medgas", "latgas", "semimem", "bifem"]
+emg_bound_floor = 0.02

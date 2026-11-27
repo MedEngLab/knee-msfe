@@ -1,0 +1,25 @@
+# EMG-bounded static optimization, implant-blind selection restricted to knee-crossing muscles, strength x1.5,
+# subject JW, Level 0. Extends gc_jw_f15.toml (reference for scripts/15) with the rule of gc_jw_emgrule_f15.toml
+# and emg_rule_candidates = "knee": only EMG channels whose model muscles cross the knee (moment arm > 1 mm
+# about the knee flexion coordinate: semimembranosus, biceps femoris long head, vastus medialis and lateralis,
+# rectus femoris, gastrocnemii, tensor fasciae latae, sartorius) can be selected. Reason (2026-11-20,
+# container): with all channels as candidates the rule bounded soleus, gluteus medius, gluteus maximus and
+# adductor magnus, and reserves exceeded 5 % of the net moment in 14 of 25 gait trials (subtalar up to 70 %, hip
+# rotation up to 25 %) and in both bounded chair rises (hip up to 103 %). The restriction uses the reserve
+# criterion only, not the implant force.
+# Run gc_jw_f15.toml first. Run: bash scripts/run_gc_subject.sh config/gc_jw_emgknee_f15.toml
+base_config_file = "gc_jw_f15.toml"
+variant = "EMG-bounded static optimization, implant-blind selection among knee-crossing muscles (rule), maximum isometric force x1.5"
+
+[project]
+work_dir = "../../../work/gc_JW_emgknee_f15"
+
+[opensim]
+so_method = "python"
+emg_upper_bound = "rule"
+emg_rule_reference_dir = "../../../work/gc_JW_f15"
+emg_rule_candidates = "knee"
+emg_rule_delta = 0.10
+emg_rule_fraction = 0.10
+emg_rule_trial_share = 0.5
+emg_bound_floor = 0.02

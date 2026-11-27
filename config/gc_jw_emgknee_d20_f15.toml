@@ -1,0 +1,11 @@
+# Threshold sensitivity of the implant-blind EMG-bound rule: delta = 0.20 instead of 0.10 (gc_jw_emgknee_f15.toml),
+# subject JW, Level 0, strength x1.5. Run 2026-11-20 in the container (work/_container_checks/2026-11-20/rule/).
+# Run gc_jw_f15.toml first. Run: bash scripts/run_gc_subject.sh config/gc_jw_emgknee_d20_f15.toml
+base_config_file = "gc_jw_emgknee_f15.toml"
+variant = "EMG-bounded static optimization, implant-blind rule (knee-crossing), delta 0.20, maximum isometric force x1.5"
+
+[project]
+work_dir = "../../../work/gc_JW_emgknee_d20_f15"
+
+[opensim]
+emg_rule_delta = 0.20

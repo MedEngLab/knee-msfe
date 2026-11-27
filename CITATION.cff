@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article and this archived release."
+title: "knee-msfe: open OpenSim pipeline for knee contact force with data checks and implant-blind EMG bounds (Grand Challenge analysis)"
+version: 1.0.0
+date-released: 2026-11-24
+license: MIT
+authors:
+  - family-names: Subburaj
+    given-names: Karupppasamy
+    affiliation: "Department of Mechanical and Production Engineering, Aarhus University, Denmark"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # add before release
+repository-code: "https://github.com/MedEngLab/knee-msfe"   # set by scripts/release/publish_github.sh
+keywords:
+  - knee contact force
+  - OpenSim
+  - static optimization
+  - EMG
+  - instrumented knee replacement
+  - Grand Challenge
+# identifiers: add the Zenodo concept DOI after the first release

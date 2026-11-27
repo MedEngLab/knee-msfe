@@ -1,0 +1,13 @@
+# Filtering sensitivity for subject DM, Level 0: ground reaction forces low-pass 15 Hz with coordinates at 6 Hz,
+# the pipeline setting before 2026-11-19. Extends gc_dm.toml (matched 6 Hz since 2026-11-19; script 01).
+# Container check (work/_container_checks/2026-11-19/filter/): residual force peak 9.8-15.2 % at 15/6 Hz vs
+# 7.5-9.0 % matched; knee total RMSE within 0.09 BW.
+# Run: bash scripts/run_gc_subject.sh config/gc_dm_grf15.toml
+base_config_file = "gc_dm.toml"
+variant = "ground reaction forces low-pass 15 Hz (coordinates 6 Hz)"
+
+[project]
+work_dir = "../../../work/gc_DM_grf15"
+
+[data]
+grf_cutoff_hz = 15.0

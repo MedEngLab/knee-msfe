@@ -1,0 +1,23 @@
+# EMG-bounded static optimization with implant-blind muscle selection, strength x1.5, subject SC, Level 0.
+# Extends gc_sc_f15.toml. The bounded EMG channels are not listed by hand: for each task (gait, chair rise),
+# kneemsfe.msk.gc_emg.rule_selection bounds every channel whose standard static-optimization activation in the
+# reference run (gc_sc_f15, same strength and inputs) exceeds the normalized EMG envelope (floor 0.02) by more
+# than 0.10 in at least 10 % of the frames, in at least half of the task's trials. The implant force is not
+# used. Rule pre-specified 2026-11-20 (docs/analysis_log.md); selection written to
+# <work_dir>/opensim/emg_rule_selection_<task>.json. Run gc_sc_f15.toml first.
+# Compared with gc_sc_f15.toml (equal strength) and gc_sc_emg_f15.toml (hand-picked channels).
+# Run: bash scripts/run_gc_subject.sh config/gc_sc_emgrule_f15.toml
+base_config_file = "gc_sc_f15.toml"
+variant = "EMG-bounded static optimization, implant-blind channel selection (rule), maximum isometric force x1.5"
+
+[project]
+work_dir = "../../../work/gc_SC_emgrule_f15"
+
+[opensim]
+so_method = "python"
+emg_upper_bound = "rule"
+emg_rule_reference_dir = "../../../work/gc_SC_f15"
+emg_rule_delta = 0.10
+emg_rule_fraction = 0.10
+emg_rule_trial_share = 0.5
+emg_bound_floor = 0.02

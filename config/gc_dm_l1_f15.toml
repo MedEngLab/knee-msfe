@@ -1,0 +1,14 @@
+# Muscle strength sensitivity for subject DM, Level 1 (personalized knee); see gc_dm_f15.toml for the option.
+# Extends gc_dm_l1.toml: maximum isometric force of every muscle x1.5 for static optimization and joint
+# reaction analysis. 1.5 is a sensitivity value, not a calibrated subject strength (see gc_dm_f15.toml).
+# Reference for gc_dm_l1_emg_f15.toml (EMG effect at equal strength, Level 1).
+# Run: bash scripts/run_gc_subject.sh config/gc_dm_l1_f15.toml
+base_config_file = "gc_dm_l1.toml"
+variant = "maximum isometric force of every muscle x1.5"
+
+[project]
+work_dir = "../../../work/gc_DM_L1_f15"
+
+[model]
+max_isometric_force_scale = 1.5
+max_isometric_force_source = "sensitivity value; smallest tested factor (1.5, 2.0) at which the EMG variant met the reserve criterion in every gait trial (container check 2026-11-16)"

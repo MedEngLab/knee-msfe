@@ -1,0 +1,119 @@
+# Configuration for the CAMS-Knee sample (subject K8L: level walking and squat).
+# Relative paths are resolved against this file's folder.
+# Entries marked TODO depend on files not yet inspected (marker names in the sample CSV,
+# the musculoskeletal model). Run scripts/00_inspect_cams.py first and fill them in.
+
+[project]
+work_dir = "../work/K8L_sample"
+
+[data]
+# Layout of the unzipped sample (description of the sample database, v1.1):
+# CAMS_Knee_Sample/K8L/{gait,squat}/export_proc/K8L_CAMS_Knee_{gait,squat}_sample.csv
+gait_csv_file = "../data/CAMS_Knee_Sample/K8L/gait/export_proc/K8L_CAMS_Knee_gait_sample.csv"
+squat_csv_file = "../data/CAMS_Knee_Sample/K8L/squat/export_proc/K8L_CAMS_Knee_squat_sample.csv"
+# Full dataset (after access): add the requested activities, e.g.
+# sit_stand_csv_file = "<path>/<subject>/<Sit Down and Stand Up trial>/export_proc/<file>.csv"
+# static_csv_file = "<path>/<subject>/<Two Legged Stance trial>/export_proc/<file>.csv"
+# and set [static] source = "static".
+
+[subject]
+id = "K8L"                      # implanted side, mass, implant size from kneemsfe.cams.subjects
+
+[markers]
+pelvis = "TODO"                 # one pelvis marker (walking-direction detection)
+left_foot = "TODO"              # e.g. left heel; assigns force plates to feet
+right_foot = "TODO"
+max_gap_frames = 10             # fill gaps up to 0.1 s at 100 Hz (PCHIP); longer gaps stay NaN
+lowpass_hz = 6.0
+emg_columns = []                # leave empty to use auto-detected EMG columns
+
+[markers.rename]                # CAMS marker name -> model marker name, only where they differ
+
+[grf]
+threshold_N = 20.0
+lowpass_hz = 15.0
+decimate = 2                    # 2000 Hz -> 1000 Hz in the .mot file
+
+[static]
+source = "squat"                # sample has no static trial; use the stillest window of the squat
+window_s = 0.5
+
+[seat]
+# Used only for sit_stand trials. The stool stands on a force plate; its reaction is applied
+# to the model as an external load during seat contact.
+plate = "auto"                  # force plate under the stool (int), or "auto": plate whose COP lies
+                                # nearest the pelvis marker. Set the number once 00_inspect_cams.py
+                                # and the trial description confirm which plate carries the stool.
+height_mm = 0.0                 # seat height above the plate surface (plane of the reported seat COP)
+bodies = { pelvis = 1.0 }       # body -> fraction of the seat load; e.g. { pelvis = 0.5, femur_l = 0.25, femur_r = 0.25 }
+tare = "none"                   # "min": subtract the stool's own weight (lowest-load window); use only if
+                                # 01 warns that the seat plate never unloads
+
+[model]
+generic_model_file = "TODO"     # e.g. the Lerner et al. (2015) model .osim downloaded from SimTK
+feet_bodies = { left = "calcn_l", right = "calcn_r" }
+knee_joint = "TODO"             # JRA joint giving the total tibiofemoral reaction (implanted side)
+medial_joint = ""               # optional: compartment joints of the model (implanted side)
+lateral_joint = ""
+ik_marker_weights = {}          # name -> weight; empty = every marker present in both data and model, weight 1
+
+# Scaling measurements: one table per measurement, e.g.
+# [[model.scale_measurements]]
+# name = "pelvis_width"
+# pairs = [["RASI", "LASI"]]
+# bodies = { pelvis = "Z" }
+
+[opensim]
+coordinate_cutoff_hz = 6.0
+reserve_optimal_force = 1.0     # N m per unit control (non-pelvis coordinates)
+residual_optimal_force = 1.0    # pelvis coordinates
+
+[implant]
+force_sign = 1.0                # set -1.0 if 00_inspect reports a positive axial force on the tibia in stance
+x_medial_mm = nan               # TODO: medial contact point (CSJWI_TIB x, mm) from the implant CAD
+x_lateral_mm = nan              # TODO: lateral contact point
+
+[coupling]
+relaxation = 0.5
+tol_mm = 0.25
+max_iter = 10
+
+[coupling.ms_contact_frames]    # TODO: PhysicalOffsetFrames that place the compartment contact points
+medial = { frame = "TODO", axis = 2 }
+lateral = { frame = "TODO", axis = 2 }
+
+# ----------------------------------------------------------------------------- uncertainty
+# Used by scripts/30_ms_uncertainty.py. Every distribution needs a documented source;
+# "assumption" entries must be justified in the protocol. Targets edit the scaled model:
+# tag/name/property as in the .osim file; mode add|scale|set; axis for vector components.
+[uq]
+design = "lhs"        # lhs | mc | saltelli (Sobol indices; n*(d+2) model runs)
+n = 50
+seed = 0
+
+# Examples (replace TODO names after inspecting the model):
+# [[uq.params]]
+# name = "RASI_ap"
+# dist = "normal"
+# a = 0.0
+# b = 0.005           # m; marker placement SD - assumption, set from your lab's repeatability data
+# unit = "m"
+# source = "assumption"
+# target = { tag = "Marker", name = "RASI", property = "location", mode = "add", axis = 0 }
+#
+# [[uq.params]]
+# name = "medial_contact_ml"
+# dist = "uniform"
+# a = -0.003
+# b = 0.003
+# unit = "m"
+# source = "assumption; sensitivity reported by Lerner et al. 2015 (41 N per mm)"
+# target = { tag = "PhysicalOffsetFrame", name = "TODO", property = "translation", mode = "add", axis = 2 }
+#
+# [[uq.params]]
+# name = "muscle_strength_scale"
+# dist = "uniform"
+# a = 0.8
+# b = 1.2
+# source = "assumption"
+# target = { tag = "TODO_muscle_class", name = "*", property = "max_isometric_force", mode = "scale" }

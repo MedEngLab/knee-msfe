@@ -1,0 +1,17 @@
+# Pre-specified calibration sensitivity for subject JW (scripts/15_calibration_sensitivity.py).
+# Extends gc_jw.toml and changes only the static fit: heel and toe marker weights 1 instead of 10. Heel
+# and toe are the only weighted foot markers in the static fit, so they set the foot orientation (ankle
+# angle, foot progression and hence hip rotation) at marker placement. Scratch tests (2026-11-13,
+# OpenSim 4.6) with this change: static pose up to 2.4 deg (ankle) and 10.6 deg (hip rotation); second-peak
+# error up to 0.67 BW per trial (PS). Run: bash scripts/run_gc_subject.sh config/gc_jw_cal.toml
+base_config_file = "gc_jw.toml"
+variant = "heel and toe marker weights 1 instead of 10 in the static fit"
+
+[project]
+work_dir = "../../../work/gc_JW_cal"
+
+[model.static_marker_weights]
+"R.Heel" = 1.0
+"R.Toe" = 1.0
+"L.Heel" = 1.0
+"L.Toe" = 1.0

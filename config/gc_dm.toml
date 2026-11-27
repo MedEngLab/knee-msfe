@@ -1,0 +1,96 @@
+# Grand Challenge, subject DM. See config/gc_jw.toml for the full set of comments.
+# Relative paths resolve against this file's folder (Paper2_SimFE/Code/knee-msfe/config).
+# Other subjects: copy this file and change [subject] id, [data] gc_zip_file, trials, static_trial:
+#   SC: 4.DataforThirdCompetition-latest,  trials SC_ngait_og5..og9, SC_chairrise2, static SC_staticfor_again1
+#   DM: 1.DataforSixthCompetition-latest,  trials DM_ngait_og1..og9, DM_chairrise1,  static DM_staticout2 (complete knee and ankle markers)
+#   PS: 2.DataforFifthCompetition-latest,  trials PS_ngait_og_ss*,   PS_chairrise1,  static PS_staticfor2 (no GRF; complete knee and ankle markers)
+
+[project]
+work_dir = "../../../work/gc_DM"
+
+[subject]
+dataset = "grand_challenge"
+id = "DM"                       # mass, height, side from kneemsfe.gc.subjects
+
+[data]
+gc_zip_file = "../../../Data/grand_challenge/1.DataforSixthCompetition-latest/Synchronized Motion Data.zip"
+# Dynamometer (Biodex) strength trials with synchronized implant forces and EMG (scripts/19_gc_lever_arm.py)
+gc_strength_zip_file = "../../../Data/grand_challenge/1.DataforSixthCompetition-latest/Synchronized Biodex Strength Data.zip"
+trials = ["DM_ngait_og1", "DM_ngait_og2", "DM_ngait_og3", "DM_ngait_og4", "DM_ngait_og5", "DM_ngait_og6", "DM_ngait_og7", "DM_ngait_og9", "DM_chairrise1"]
+static_trial = "DM_staticout2"
+# R.Thigh.Lateral removed from all dynamic trials: its distances to R.Thigh.Superior / Inferior are
+# 190 / 106 mm in the static trial (DM_staticout2) and 125 / 144 mm in gait (DM_ngait_og1, median),
+# i.e. the marker sits elsewhere than in the static trial; it fails the rigidity check in 69-81 % of
+# frames in 7 of 8 gait trials (9 % in DM_chairrise1); removed from all trials for consistency.
+exclude_markers = ["R.Thigh.Lateral"]
+
+[static]
+source = "DM_staticout2"
+
+[model]
+# Lerner et al. (2015) medial-lateral knee model with Grand Challenge markers, built by
+# scripts/06_build_lerner_gc_model.py (left knee joint renamed knee_l; markers from bone meshes).
+generic_model_file = "../models/MedLat_Knee_Model_Lerner_et_al/MedLat_Knee_Lerner_GC.osim"
+feet_bodies = { left = "calcn_l", right = "calcn_r" }
+# Implanted side: right. Total = knee joint; compartments = condyle joints (see lerner_gc.py).
+knee_joint = "knee_r"
+medial_joint = "med_cond_joint_r"
+lateral_joint = "lat_cond_joint_r"
+ik_marker_weights = {}          # dynamic IK: every marker present in both data and model, weight 1
+# Static trial (scaling and marker placement). The static pose is fitted to the bony landmarks
+# (weight 10) and torso markers (weight 1); cluster markers (thigh, shank, midfoot, hindfoot, toe
+# medial/lateral, patella) have weight 0, so they do not shape the pose but are still moved onto the
+# subject. Before placement the model's cluster markers lie 8-14 cm from the subject's, and with weight 1
+# they made the pose, and hence all placed markers, solver dependent: PS gave knee-force differences up to
+# 0.15 BW between OpenSim 4.5 and 4.6 (JW, SC, DM <= 0.01 BW). Changed 2026-11-12; all subjects rerun.
+static_marker_weights = { "R.Asis" = 10.0, "L.Asis" = 10.0, "R.Psis" = 10.0, "L.Psis" = 10.0, "R.Knee.Lateral" = 10.0, "R.Knee.Medial" = 10.0, "L.Knee.Lateral" = 10.0, "L.Knee.Medial" = 10.0, "R.Ankle.Lateral" = 10.0, "RankleMedial" = 10.0, "L.Ankle.Lateral" = 10.0, "L.Ankle.Medial" = 10.0, "R.Heel" = 10.0, "R.Toe" = 10.0, "L.Heel" = 10.0, "L.Toe" = 10.0, "R.Patella" = 0.0, "L.Patella" = 0.0, "R.Thigh.Superior" = 0.0, "R.Thigh.Inferior" = 0.0, "R.Thigh.Lateral" = 0.0, "L.Thigh.Superior" = 0.0, "L.Thigh.Inferior" = 0.0, "L.Thigh.Lateral" = 0.0, "R.Shank.Superior" = 0.0, "R.Shank.Inferior" = 0.0, "R.Shank.Lateral" = 0.0, "L.Shank.Superior" = 0.0, "L.Shank.Inferior" = 0.0, "L.Shank.Lateral" = 0.0, "R.Midfoot.Medial" = 0.0, "R.Midfoot.Lateral" = 0.0, "R.Midfoot.Superior" = 0.0, "R.Hindfoot" = 0.0, "R.ToeMedial" = 0.0, "R.ToeLateral" = 0.0, "L.Midfoot.Medial" = 0.0, "L.Midfoot.Lateral" = 0.0, "L.Midfoot.Superior" = 0.0, "L.Hindfoot" = 0.0, "L.ToeMedial" = 0.0, "L.ToeLateral" = 0.0, "Sternum" = 1.0, "Xiphoid" = 1.0, "Neck" = 1.0, "Thoracic" = 1.0, "Lumbar" = 1.0, "Sacral" = 1.0, "R.Shoulder" = 1.0, "L.Shoulder" = 1.0 }
+# Subtalar and mtp angles held at 0 (neutral) while the static pose is fitted (OpenSim reference scale
+# setups do the same). The foot carries only heel, toe and cluster markers (cluster weight 0) and the toe
+# medial/lateral markers lie on the toe axis, so without these tasks the fitted standing pose had mtp
+# 16-37 deg and subtalar to -40 deg, and these offsets carried into gait (subtalar -11 to -42, mtp 24 to 58
+# deg through stance). With the tasks: gait subtalar -17 to 22, mtp -3 to 28 deg. Changed 2026-11-13;
+# all subjects rerun. Locking both coordinates instead gave higher marker error (+0.4 to +1.6 mm) and no
+# lower sensitivity to the static fit (scratch tests 2026-11-13, OpenSim 4.6).
+static_coordinate_tasks = { "subtalar_angle_r" = 1000.0, "subtalar_angle_l" = 1000.0, "mtp_angle_r" = 1000.0, "mtp_angle_l" = 1000.0 }
+
+# Scaling. Knee-region bodies of the Lerner mechanism scale with the femur (the 40 mm condyle
+# spacing scales with thigh length, not knee width: static knee-width markers include soft tissue
+# and marker size and imply 1.36-1.70x). Pelvis depth (ASIS-PSIS) is not used: it implies
+# 1.20-1.35x against 0.97-1.02x for pelvis width. See work/scale_check/implied_scale_factors.csv.
+[[model.scale_measurements]]
+name = "pelvis_width"
+pairs = [["R.Asis", "L.Asis"]]
+bodies = { pelvis = "X Y Z", torso = "X Z" }
+
+[[model.scale_measurements]]
+name = "torso_height"
+pairs = [["Sacral", "Neck"]]
+bodies = { torso = "Y" }
+
+[[model.scale_measurements]]
+name = "thigh"
+pairs = [["R.Asis", "R.Knee.Lateral"], ["L.Asis", "L.Knee.Lateral"]]
+bodies = { femur_r = "X Y Z", femur_l = "X Y Z", patella_r = "X Y Z", patella_l = "X Y Z", femoral_cond_r = "X Y Z", femoral_cond_l = "X Y Z", sagittal_articulation_frame_r = "X Y Z", sagittal_articulation_frame_l = "X Y Z", med_cond_r = "X Y Z", med_cond_l = "X Y Z", lat_cond_r = "X Y Z", lat_cond_l = "X Y Z", tibial_plat_r = "X Y Z", tibial_plat_l = "X Y Z" }
+
+[[model.scale_measurements]]
+name = "shank"
+pairs = [["R.Knee.Lateral", "R.Ankle.Lateral"], ["L.Knee.Lateral", "L.Ankle.Lateral"]]
+bodies = { tibia_r = "X Y Z", tibia_l = "X Y Z", talus_r = "X Y Z", talus_l = "X Y Z" }
+
+[[model.scale_measurements]]
+name = "foot"
+pairs = [["R.Heel", "R.Toe"], ["L.Heel", "L.Toe"]]
+bodies = { calcn_r = "X Y Z", calcn_l = "X Y Z", toes_r = "X Y Z", toes_l = "X Y Z" }
+
+[opensim]
+coordinate_cutoff_hz = 6.0
+reserve_optimal_force = 1.0
+# Pelvis residual actuators. Muscles cannot change the six pelvis generalized forces (they are set by
+# the external loads and the kinematics), so this value does not change which muscle forces are
+# optimal; it scales a term of the objective that the muscles cannot reduce. With 1.0 that term
+# dominated and Ipopt stopped at its iteration limit in 1-7 frames per trial. JW, OpenSim 4.6, same IK
+# and scaled model, 1.0 -> 1000.0: optimizer warnings 22 -> 0, unsolved frames 3 -> 0, maximum change
+# in predicted contact force 0.011 BW (gait) and 0.025 BW (chair rise).
+residual_optimal_force = 1000.0
+# Condyle ad/abduction coordinates are held at 0 by the lateral WeldConstraint; no reserves there.
+no_reserve_coordinates = ["med_cond_adduction_r", "lat_cond_adduction_r", "med_cond_adduction_l", "lat_cond_adduction_l"]
