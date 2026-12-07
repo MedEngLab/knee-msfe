@@ -386,3 +386,54 @@ snapshots rev 78 and 80).
 - scripts/release/publish_github.sh rewritten: "push" (commit, tag v1.0.0, create public repo with gh or finish in
   VS Code) now; "release" (GitHub release that triggers the Zenodo DOI) at the proof stage. PAPER.md updated.
 - Export refreshed: Paper2_SimFE/release/knee-msfe (previous export moved to release/_superseded_export_20261127a).
+
+## 2026-11-27 (b): submission files
+
+GitHub repository pushed by the author: https://github.com/MedEngLab/knee-msfe (tag v1.0.0); Zenodo DOI at the proof
+stage. Manuscript Doc rev 88: repository URL in the data availability statement; ethics statement added (wording of
+Fregly et al., 2012: institutional review board approval and informed consent for data collection and distribution);
+final Arial Figs. 2 to 4 embedded. Submission files in work/submission_2026-11-27/ (built by source/*.js from the Doc
+export): Manuscript.docx (title block, continuous line numbering from the Abstract, unnumbered references, tables
+after the references, figure captions; about 3480 words Introduction to Conclusions incl. headings), Title_page.docx,
+Highlights.docx, Cover_letter.docx (one page), Declaration_of_competing_interest.docx, figures/Fig1-4 (PDF vector and
+TIFF 1000 dpi, Arial embedded).
+
+## 2026-11-30: submitted
+
+Manuscript submitted to the Journal of Biomechanics (Original Article) by the author on 2026-11-30. Cover letter addressed
+to Dr. S.J. Piazza and Dr. S. Shirazi-Adl. Submitted files: work/submission_2026-11-27/ (cover letter re-dated
+2026-11-30). Repository https://github.com/MedEngLab/knee-msfe at tag v1.0.0 is the submitted state; do not move the tag.
+Open after submission: full texts for prior reports of the data errors (Discussion P2); Zenodo DOI at the proof stage
+(scripts/release/publish_github.sh release MedEngLab).
+
+## 2026-12-03: Journal of Biomechanics decision and plan
+
+Editorial rejection with an offer of transfer to Journal of Biomechanics Open (no APC until June 2027). Editorial
+comments: idealized sagittal knee and patellofemoral articulation not evaluated; passive knee properties overlooked;
+elderly implanted knees; medial-lateral partition assumptions; parameter adjustment may yield erroneous conclusions;
+dynamometer-based lever arm questionable (co-activity, load-application position and tibiofemoral translation).
+Author decision: reframe as a short communication for the transfer (agreement with the implant is not evidence of a
+correct model; data errors), lever-arm analysis left for a later model paper. Added analysis: muscle contributions at
+the force peaks for all variants (scripts/run_decomposition_variants.sh, needs OpenSim; run in the macOS Terminal).
+
+## 2026-12-06 (a) Decomposition variants: agreement versus internal mechanics
+
+Inputs: work/GC_DECOMPOSITION_{,F15,EMGKNEE_F15,EMG_F15,L1,L1_F15,L1_EMGKNEE_F15}.csv (script 18, run by the author in macOS Terminal on 2026-12-06 via scripts/run_decomposition_variants.sh) and the matching work/GC_SUMMARY_*.csv (2026-11-23).
+Computation: claude-science compute tool (container kernel, staged copies). Per subject x task x variant: total-axial RMSE, peak-1/peak-2 error, medial and lateral bias (gait), mean muscle-group axial contribution at peak 2 (gait) and peak 1 (chair rise). "Near-equal agreement" = RMSE within 0.05 BW of the best variant for that subject and task (threshold: author's pick, not a published criterion).
+Outputs: work/_container_checks/2026-12-06/variant_agreement_mechanics.csv, near_equal_agreement_ranges.csv.
+
+Findings (gait, peak 2, BW):
+- Near-equal RMSE, different compartment split: DM five variants RMSE 0.52-0.56, medial bias 0.14 to 0.74, lateral bias -0.60 to -0.05; muscle contributions within 0.12 (gastrocnemius 1.13-1.25). JW five variants RMSE 0.55-0.60, medial bias 0.21-0.43, gastrocnemius 1.83-1.90.
+- Better agreement came with redistributed muscle load: SC ref RMSE 0.59, peak-2 error +1.22 -> EMG-bounded (rule, hand-picked, L1 rule) RMSE 0.39, peak-2 error -0.08 to -0.17; gastrocnemius 1.48 -> 0.89-0.90, quadriceps 0.70 -> 0.11. PS ref RMSE 0.84, peak-2 error +1.85 -> rule/hand-picked RMSE 0.29, peak-2 error +0.18/+0.27; gastrocnemius 1.57 -> 0.60-0.61, quadriceps 0.80 -> 0.28-0.29.
+- JW peak-2 overprediction persists in every variant (+0.99 to +1.10).
+- Non-muscle remainder 0.85-0.98 at peak 2, unchanged across variants.
+Chair rise (peak 1): quadriceps 3.90-4.81 BW; EMG bound lowered DM peak-1 error 2.40 -> 1.75 and RMSE 1.75 -> 1.10; JW unchanged (RMSE 1.69-1.76).
+
+## 2026-12-06 (b) J Biomech Open package
+New folder work/submission_JBOpen_2026-12/ (J Biomech submission folder submission_2026-11-27/ unchanged). Manuscript reframed: agreement with total implant force does not identify compartment and muscle loads; lever-arm analysis removed. Doc: https://claude.ai/artifact/CSnnffW9J4A9cGGSq9Ni2b. New scripts: scripts/24_overview_figure_jbo.py (Fig. 1 without dynamometer and lever arm), scripts/25_mechanics_figure.py (Fig. 4; values checked against _container_checks/2026-12-06/variant_agreement_mechanics.csv, max difference 5e-5 BW from rounding). Fig. 1 and Fig. 4 in the package are provisional Liberation Sans renders; rerun on the Mac for Arial. Text cites release v1.1.0 (to be tagged).
+
+## 2026-12-07 (a) J Biomech Open manuscript audit, revision 2
+Tolerance sensitivity of the similar-agreement sets (gait; claude-science cell on _container_checks/2026-12-06/variant_agreement_mechanics.csv): largest medial-compartment bias range / largest muscle-group range = 0.53 / 0.12 BW at 0.03 BW, 0.60 / 0.12 at 0.05 BW, 0.63 / 0.22 at 0.10 BW. PS medial difference of its two similar variants 0.02 BW (unrounded; rev 1 said 0.03). Claim narrowed: total-force agreement constrains muscle-group contributions but not the medial-lateral split. Text restructured to the author's set phrases. Audit: work/submission_JBOpen_2026-12/audit_jbo_2026-12-07.md; rev 1 Word files in _superseded_rev1_2026-12-06/.
+
+## 2026-12-07 (b) Release v1.1.0 prepared
+PAPER.md (JB Open citation, v1.0.0/v1.1.0 note, run lines for scripts 24, 25 and run_decomposition_variants.sh, result map for the JB Open version) and CITATION.cff (version 1.1.0, 2026-12-07) updated; v1.0.0 copies in work/_container_checks/2026-12-07/. New scripts/release/release_update.sh exports, syncs into release/knee-msfe (history kept), shows the change list, then commits, tags and pushes after confirmation. Dry run of the sync on a copy: 24 files added or modified, none deleted. Mac-rendered Arial Fig1 and Fig4 copied into work/submission_JBOpen_2026-12/figures/.
